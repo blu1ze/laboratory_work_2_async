@@ -1,4 +1,4 @@
-"""Шаг 2а. Корутины: await в цикле по-прежнему выполняет задачи по очереди."""
+"""Шаг 2б. Корутины через asyncio.gather: все 10 задач ждут одновременно."""
 
 import asyncio
 
@@ -12,10 +12,10 @@ async def work(n: int) -> None:
     print(f"done {n}")
 
 
-# Each await finishes before the next coroutine is created
+# Start all coroutines together and wait for all of them
 async def main() -> None:
-    for n in range(1, 11):
-        await work(n)
+    coroutines = [work(n) for n in range(1, 11)]
+    await asyncio.gather(*coroutines)
 
 
 if __name__ == "__main__":
